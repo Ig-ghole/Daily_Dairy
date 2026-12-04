@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Daily Diary — Welcome</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body class="app">
+        <div class="app__container">
+
+            <!-- ================= SECTION: WELCOME ================= -->
+            <section id="view-welcome" class="auth-section active-view">
+                <div class="welcome">
+                    <div class="welcome__hero">
+                        <div class="welcome__logo" aria-hidden="true">DD</div>
+                        <h1 class="welcome__title">Daily Diary</h1>
+                        <p class="welcome__tagline">Capture your day, one task at a time.</p>
+                    </div>
+                    <div class="welcome__actions">
+                        <button type="button" class="btn btn--primary" id="get-started-btn">
+                            Get Started
+                        </button>
+                        <button type="button" class="btn btn--ghost" id="have-account-btn">
+                            I already have an account
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION: LOGIN ================= -->
+            <section id="view-login" class="auth-section">
+                <div class="auth-form-wrap">
+                    <h2>Log In here!</h2>
+                    <form id="login-form">
+                        <p>
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" required />
+                        </p>
+                        <p>
+                            <label for="login-password">Password:</label>
+                            <input type="password" id="login-password" required />
+                        </p>
+                        <button type="submit">Log In</button>
+                    </form>
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <a href="#" id="go-signup">Sign up</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= SECTION: SIGNUP ================= -->
+            <section id="view-signup" class="auth-section">
+                <div class="auth-form-wrap">
+                    <h2>Register here!</h2>
+                    <form id="signup-form">
+                        <p>
+                            <label for="signup-name">Name (*):</label>
+                            <input type="text" id="signup-name" required />
+                        </p>
+                        <p>
+                            <label for="signup-email">Email (*):</label>
+                            <input type="email" id="signup-email" required />
+                        </p>
+                        <p>
+                            <label for="signup-password">Password (*):</label>
+                            <input type="password" id="signup-password" required minlength="6" />
+                        </p>
+                        <p>
+                            <label for="signup-confirm">Confirm password (*):</label>
+                            <input type="password" id="signup-confirm" required />
+                        </p>
+                        <button type="submit">Sign Up</button>
+                    </form>
+                    <p class="auth-switch">
+                        Already have an account?
+                        <a href="#" id="go-login">Log in</a>
+                    </p>
+                </div>
+            </section>
+
+        </div>
+        <script src="auth.js" defer></script>
+    </body>
+</html>

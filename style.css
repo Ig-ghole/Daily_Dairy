@@ -1,0 +1,1319 @@
+/* ============ reset ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ============ page / base ============ */
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1a1a1a;
+  background: #e5e7eb; /* Darker grey so the centered app box stands out on laptop */
+  
+  /* Default mobile layout (for Login/Register pages) */
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* Override for the Homepage specifically */
+body.app {
+  padding: 0;
+  max-width: 100%;
+  background: #e5e7eb;
+  display: block; /* Let the container handle the layout */
+}
+
+/* ============ App Container (Homepage) ============ */
+.app__container {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 100dvh;
+  margin-inline: auto;
+  background: #f5f6f8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Traps the absolute drawer inside */
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.15); /* Shadow to separate from laptop background */
+}
+
+/* ============ AUTH SECTIONS (Welcome / Login / Signup) ============ */
+.auth-section {
+  display: none; /* Hide by default */
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.auth-section.active-view {
+  display: flex; /* Show only the active one */
+  justify-content: center; /* Centers content vertically */
+  align-items: center;     /* Centers content horizontally */
+  padding: 2rem 1.5rem;
+}
+
+/* ============ WELCOME SCREEN ============ */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.welcome__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.welcome__logo {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  background: #3b82f6;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  user-select: none;
+}
+
+.welcome__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1a1a1a;
+}
+
+.welcome__tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #6b7280;
+  max-width: 28ch;
+}
+
+.welcome__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn--primary {
+  color: #fff;
+  background: #3b82f6;
+  border: none;
+}
+
+.btn--primary:active {
+  background: #2563eb;
+  transform: scale(0.98);
+}
+
+.btn--ghost {
+  color: #3b82f6;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+}
+
+.btn--ghost:active {
+  background: #f9fafb;
+  transform: scale(0.98);
+}
+
+/* Dark mode: Welcome */
+body.dark-mode .welcome__title {
+  color: #f3f4f6;
+}
+
+body.dark-mode .welcome__tagline {
+  color: #9ca3af;
+}
+
+body.dark-mode .btn--ghost {
+  color: #60a5fa;
+  border-color: #374151;
+}
+
+body.dark-mode .btn--ghost:active {
+  background: #1f2937;
+}
+
+/* Forms wrapper */
+.auth-form-wrap {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-form-wrap h2 {
+  text-align: center;
+  color: #3b82f6;
+  margin-bottom: 1.5rem;
+}
+
+/* Form Elements (Inputs & Buttons) */
+.auth-form-wrap form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-form-wrap p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.auth-form-wrap label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.auth-form-wrap input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.auth-form-wrap input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #fff;
+}
+
+.auth-form-wrap button[type="submit"] {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: #3b82f6;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.auth-form-wrap button[type="submit"]:active {
+  background: #2563eb;
+  transform: scale(0.98);
+}
+
+/* Switch links at bottom of forms */
+.auth-switch {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.auth-switch a {
+  color: #3b82f6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+
+/* ============ HOMEPAGE: Topbar ============ */
+.topbar {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.topbar_menu { /* Fixed name to match HTML */
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.topbar_menu span {
+  display: block;
+  height: 2px;
+  background: #1a1a1a;
+  border-radius: 2px;
+}
+
+.topbar_title { /* Fixed name to match HTML */
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.topbar_date {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* ============ HOMEPAGE: Filters ============ */
+.filters {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.filter {
+  flex: 1;
+  padding: 0.35rem 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #4b5563;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.filter--active {
+  color: #fff;
+  background: #3b82f6;
+}
+
+.filter:active {
+  transform: scale(0.95);
+}
+
+/* ============ HOMEPAGE: Tasks ============ */
+.tasks {
+  flex: 1; /* Pushes footer to bottom */
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.task__check {
+  width: 22px;
+  height: 22px;
+  accent-color: #3b82f6;   
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task__label {
+  flex: 1;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.task--done .task__label {
+  text-decoration: line-through;
+  color: #999;
+}
+/* ============ TASK STICKY NOTE ============ */
+.task {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.task__top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.task__actions {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto; /* Pushes buttons to the right */
+}
+
+.task__action-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 0.25rem;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.task__action-btn:hover {
+  background: #f3f4f6;
+  color: #3b82f6;
+}
+
+.task__action-btn.delete:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* The Sticky Note Display */
+.task__sticky-note {
+  background: #fef3c7; /* Light yellow sticky note color */
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #92400e;
+  border-left: 3px solid #f59e0b;
+  line-height: 1.4;
+  white-space: pre-wrap; /* Preserves line breaks in the note */
+}
+
+/* ============ MODAL (POPUP) ============ */
+/* ============ MODAL (POPUP) ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  padding: 1rem;
+  
+  /* ADD THESE TWO LINES */
+  display: none; 
+  align-items: center;
+  justify-content: center;
+}
+
+/* This rule says: IF the hidden attribute is NOT there, show the popup */
+.modal-overlay:not([hidden]) {
+  display: flex;
+}
+
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-content h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+}
+
+#modal-comment-input {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.8rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.modal-btn {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
+
+.modal-btn--ghost {
+  background: transparent;
+  color: #6b7280;
+}
+
+.modal-btn--ghost:hover {
+  background: #f3f4f6;
+}
+
+.modal-btn--primary {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.modal-btn--primary:hover {
+  background: #2563eb;
+}
+
+
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #999;
+}
+
+.empty p {
+  margin: 0.5rem 0;
+}
+
+/* ============ HOMEPAGE: Addbar ============ */
+.addbar {
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.addbar__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.addbar__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.addbar__input {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;       
+  font-family: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+
+.addbar__input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: #fff;
+}
+
+.addbar__btn {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  background: #3b82f6;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.addbar__btn:active {
+  background: #2563eb;
+  transform: scale(0.95);
+}
+
+.addbar__category {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+/* ============ HOMEPAGE: Drawer (Sidebar) ============ */
+.drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 82%; /* Slightly wider for better touch targets */
+  max-width: 320px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth slide */
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+/* --- Drawer Header --- */
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.drawer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.drawer__logo {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  letter-spacing: -0.05em;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.drawer__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.drawer__close {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.drawer__close:hover {
+  color: #1a1a1a;
+  transform: scale(1.1);
+}
+
+/* --- Navigation Links --- */
+.drawer__nav {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.drawer__nav li {
+  margin: 0;
+}
+
+.drawer__nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4b5563;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.drawer__nav a:hover {
+  background: #f3f4f6;
+  color: #1a1a1a;
+}
+
+.drawer__nav a:active {
+  transform: scale(0.98);
+}
+
+/* Active State (The page you are currently on) */
+.drawer__nav a.active {
+  background: #eff6ff; /* Light blue background */
+  color: #3b82f6;      /* Blue text */
+}
+
+.nav-icon {
+  font-size: 1.15rem;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.drawer__nav a:hover .nav-icon,
+.drawer__nav a.active .nav-icon {
+  opacity: 1;
+}
+
+/* --- Overlay --- */
+.drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px); /* Slight blur behind the drawer */
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-overlay:not([hidden]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+
+
+/* ============ CALENDAR PAGE ============ */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.calendar-header__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.calendar-header__nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.calendar-nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #4b5563;
+  transition: background 0.15s ease;
+}
+
+.calendar-nav-btn:hover {
+  background: #e5e7eb;
+}
+
+.calendar-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 1rem;
+  background: #fff;
+  flex: 1;
+  align-content: start;
+}
+
+.calendar-day-name {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #9ca3af;
+  padding: 0.5rem 0;
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  aspect-ratio: 1; /* Makes it a perfect square */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #1a1a1a;
+  transition: background 0.15s ease;
+}
+
+.calendar-day:hover:not(.calendar-day--empty) {
+  background: #f3f4f6;
+}
+
+.calendar-day--empty {
+  cursor: default;
+  color: transparent;
+}
+
+.calendar-day--today {
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+}
+
+.calendar-day--other-month {
+  color: #d1d5db;
+}
+
+
+/* ============ TRACKER PAGE (Simplified) ============ */
+.tracker-container {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f5f6f8;
+}
+
+/* Chart Header with Dropdown */
+.chart-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.chart-header-row .chart-title {
+  margin: 0; /* Remove bottom margin since row handles it */
+}
+
+.chart-select {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: #4b5563;
+  background: #567cc7;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 180px;
+  width: 100%;
+  min-height: 180px; /* Prevents collapse */
+}
+
+.chart-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.bar-empty-msg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af;
+  pointer-events: none;
+  text-align: center;
+}
+
+/* Pie Chart wrapper needs a bit more height for the doughnut */
+.chart-wrapper--doughnut {
+  height: 180px;
+}
+
+
+/* ============ VIEW SWITCHING LOGIC ============ */
+.view-section {
+  display: none; /* Hide all sections */
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.view-section.active-view {
+  display: flex; /* Show only the active one */
+}
+
+/* ============ SETTINGS PAGE ============ */
+.settings-container {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #f5f6f8;
+}
+
+.settings-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: center;
+  color: #1a1a1a;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.settings-btn:hover {
+  background: #f9fafb;
+}
+
+.settings-btn:active {
+  transform: scale(0.98);
+}
+
+.settings-version {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* ============ DIARY PAGE ============ */
+.diary-container {
+  padding: 1.5rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f5f6f8;
+}
+
+.diary-header-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.diary-date-picker {
+  flex: 1;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.mood-selector {
+  display: flex;
+  gap: 0.25rem;
+  background: #fff;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.mood-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: all 0.2s ease;
+}
+
+.mood-btn:hover {
+  opacity: 0.8;
+  background: #f3f4f6;
+}
+
+.mood-btn.active {
+  opacity: 1;
+  background: #eff6ff;
+  transform: scale(1.1);
+}
+
+.diary-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 300px;
+  padding: 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #fff;
+  resize: none;
+}
+
+.diary-textarea:focus,
+.diary-date-picker:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.diary-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  padding: 0 0.25rem;
+}
+
+.diary-status {
+  margin: 0;
+  color: #10b981;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.diary-status.show {
+  opacity: 1;
+}
+
+
+/* ==========================================
+  COMPLETE DARK MODE THEME
+   ========================================== */
+
+/* 1. Base Layout */
+body.dark-mode {
+  background: #e5e7eb; /* Keep laptop background LIGHT */
+}
+
+body.dark-mode .app__container {
+  background: #111827; /* Only the phone screen goes dark */
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 2. Topbar */
+body.dark-mode .topbar {
+  background: #1f2937;
+  border-bottom-color: #374151;
+}
+
+body.dark-mode .topbar_title {
+  color: #f3f4f6;
+}
+
+body.dark-mode .topbar_date {
+  color: #9ca3af;
+}
+
+body.dark-mode .topbar_menu span {
+  background-color: #f3f4f6;
+}
+
+/* 3. Today View (Filters & Tasks) */
+body.dark-mode .filters {
+  background: #1f2937;
+  border-bottom-color: #374151;
+}
+
+body.dark-mode .filter {
+  background: #374151;
+  color: #d1d5db;
+}
+
+body.dark-mode .filter--active {
+  background: #3b82f6;
+  color: #fff;
+}
+
+body.dark-mode .task {
+  background: #1f2937;
+  box-shadow: none;
+}
+
+body.dark-mode .task__label {
+  color: #e5e7eb;
+}
+
+body.dark-mode .task--done .task__label {
+  color: #6b7280;
+}
+
+body.dark-mode .task__delete {
+  color: #9ca3af;
+}
+
+body.dark-mode .task__delete:hover {
+  background: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+}
+
+
+/* Dark Mode for Modal and Sticky Note */
+body.dark-mode .modal-content {
+  background: #1f2937;
+}
+body.dark-mode .modal-content h3 {
+  color: #f3f4f6;
+}
+body.dark-mode #modal-comment-input {
+  background: #111827;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+body.dark-mode .modal-btn--ghost {
+  color: #9ca3af;
+}
+body.dark-mode .modal-btn--ghost:hover {
+  background: #374151;
+}
+body.dark-mode .task__sticky-note {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border-left-color: #f59e0b;
+}
+body.dark-mode .task__action-btn:hover {
+  background: #374151;
+}
+
+/* 4. Today View (Addbar) */
+body.dark-mode .addbar {
+  background: #1f2937;
+  border-top-color: #374151;
+}
+
+body.dark-mode .addbar__input,
+body.dark-mode .addbar__category {
+  background: #111827;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+body.dark-mode .addbar__input:focus,
+body.dark-mode .addbar__category:focus {
+  border-color: #3b82f6;
+  background: #1f2937;
+}
+
+/* 5. Sidebar (Drawer) */
+body.dark-mode .drawer {
+  background: #1f2937;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .drawer__header {
+  border-bottom-color: #374151;
+}
+
+body.dark-mode .drawer__title {
+  color: #f3f4f6;
+}
+
+body.dark-mode .drawer__close {
+  color: #9ca3af;
+}
+
+body.dark-mode .drawer__close:hover {
+  color: #f3f4f6;
+}
+
+body.dark-mode .drawer__nav a {
+  color: #9ca3af;
+}
+
+body.dark-mode .drawer__nav a:hover {
+  background: #374151;
+  color: #f3f4f6;
+}
+
+body.dark-mode .drawer__nav a.active {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+/* 6. Calendar View */
+body.dark-mode .calendar-header,
+body.dark-mode .calendar-grid {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body.dark-mode .calendar-header__title {
+  color: #f3f4f6;
+}
+
+body.dark-mode .calendar-nav-btn {
+  background: #374151;
+  color: #d1d5db;
+}
+
+body.dark-mode .calendar-nav-btn:hover {
+  background: #4b5563;
+}
+
+body.dark-mode .calendar-day-name {
+  color: #9ca3af;
+}
+
+body.dark-mode .calendar-day {
+  color: #e5e7eb;
+}
+
+body.dark-mode .calendar-day:hover:not(.calendar-day--empty) {
+  background: #374151;
+}
+
+body.dark-mode .calendar-day--today {
+  background: #3b82f6;
+  color: #fff;
+}
+
+body.dark-mode .calendar-day--other-month {
+  color: #4b5563;
+}
+
+/* 7. Tracker View (Stats & Charts) */
+body.dark-mode .tracker-container {
+  background: #111827;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .chart-card {
+  background: #1f2937;
+  box-shadow: none;
+}
+
+body.dark-mode .stat-value {
+  color: #f3f4f6;
+}
+
+body.dark-mode .stat-label {
+  color: #9ca3af;
+}
+
+body.dark-mode .chart-title {
+  color: #e5e7eb;
+}
+
+body.dark-mode .chart-select {
+  background: #374151;
+  border-color: #4b5563;
+  color: #d1d5db;
+}
+
+/* 8. Settings View */
+body.dark-mode .settings-container {
+  background: #111827;
+}
+
+body.dark-mode .settings-btn {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+  box-shadow: none;
+}
+
+body.dark-mode .settings-btn:hover {
+  background: #374151;
+}
+
+body.dark-mode .settings-version {
+  color: #6b7280;
+}
+
+/* Dark Mode Additions for Diary */
+body.dark-mode .diary-container {
+  background: #111827;
+}
+
+body.dark-mode .diary-date-picker,
+body.dark-mode .diary-textarea,
+body.dark-mode .mood-selector {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+body.dark-mode .mood-btn.active {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+body.dark-mode .mood-btn:hover {
+  background: #374151;
+}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Homepage</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    
+    <body class="app">
+        <div class="app__container">
+            
+            <!-- Topbar -->
+            <header class="topbar">
+                <button type="button" class="topbar_menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+                    <span></span><span></span><span></span>
+                </button>
+                <!-- This title will change based on the view -->
+                <h1 class="topbar_title" id="page-title">Today</h1>
+                <span class="topbar_date" id="current-date">Date</span>
+            </header>
+
+            <!-- Sidebar / Drawer -->
+<nav id="nav-drawer" class="drawer" aria-label="Navigation menu"> 
+    
+    <!-- Drawer Header -->
+    <div class="drawer__header">
+        <div class="drawer__brand">
+            <span class="drawer__logo">DD</span>
+            <span class="drawer__title">Daily Diary</span>
+        </div>
+        <button type="button" class="drawer__close" id="close-drawer" aria-label="Close menu">
+            &times;
+        </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="drawer__nav">
+        <li>
+            <a href="#" data-view="today" class="nav-link active">Today</a>
+        </li>
+        <li>
+            <a href="#" data-view="calendar" class="nav-link">Calendar</a>
+        </li>
+        <li>
+            <a href="#" data-view="tracker" class="nav-link">Tracker</a>
+        </li>
+        <li>
+            <a href="#" data-view="diary" class="nav-link">Diary</a>
+        </li>
+        <li>
+            <a href="#" data-view="settings" class="nav-link">Settings</a>
+        </li>
+        
+    </ul>
+</nav>
+<div class="drawer-overlay" hidden></div>
+
+
+            <!-- ================= VIEW: TODAY ================= -->
+            <section id="view-today" class="view-section active-view">
+                <!-- Filters -->
+                <div class="filters">
+                    <button type="button" class="filter filter--active" data-filter="all">All</button>
+                    <button type="button" class="filter" data-filter="work">Work</button>
+                    <button type="button" class="filter" data-filter="wishlist">Wishlist</button>
+                </div>
+
+                <!-- Task list -->
+                <main class="tasks">
+                    <ul class="task-list">
+                        <!-- Tasks will go here -->
+                    </ul>
+                    <div class="empty" hidden>
+                        <p>No tasks yet.</p>
+                        <p>Click the + button to add a new task.</p>
+                    </div>
+                </main>
+
+                <!-- Add task footer -->
+                <footer class="addbar">
+                    <form class="addbar__form">
+                        <div class="addbar__row">
+                            <input type="text" class="addbar__input" placeholder="Add a task…" aria-label="New task" />
+                            <button type="submit" class="addbar__btn" aria-label="Add task">+</button>
+                        </div>
+                        <select class="addbar__category" aria-label="Category">
+                            <option value="work">Work</option>
+                            <option value="wishlist">Wishlist</option>
+                        </select>
+                    </form>
+                </footer>
+            </section>
+
+            <!-- ================= VIEW: CALENDAR ================= -->
+            <section id="view-calendar" class="view-section">
+                <div class="calendar-header">
+                    <button class="calendar-nav-btn" id="prev-month" aria-label="Previous month">&#10094;</button>
+                    <h2 class="calendar-header__title" id="month-year">Month Year</h2>
+                    <button class="calendar-nav-btn" id="next-month" aria-label="Next month">&#10095;</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- JS will insert days here -->
+                </div>
+            </section>
+
+                <!-- ================= VIEW: TRACKER ================= -->
+<section id="view-tracker" class="view-section">
+    <div class="tracker-container">
+        
+        <!-- Top Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-value" id="stat-total">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" style="color: #3b82f6;" id="stat-completed">0</span>
+                <span class="stat-label">Done</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" style="color: #ef4444;" id="stat-pending">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </div>
+
+        <!-- Pie Chart (Completion Rate) -->
+        <div class="chart-card">
+            <h3 class="chart-title">Completion Rate</h3>
+            <div class="chart-wrapper chart-wrapper--doughnut">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Bar Chart (Tasks Completed) -->
+        <div class="chart-card">
+            <div class="chart-header-row">
+                <h3 class="chart-title">Tasks Completed</h3>
+                <select id="bar-chart-mode" class="chart-select">
+                    <option value="daily">Daily (This Week)</option>
+                    <option value="weekly">Weekly (This Month)</option>
+                </select>
+            </div>
+            <div class="chart-wrapper" style="position: relative;">
+    <canvas id="barChart"></canvas>
+    <div id="bar-empty-msg" class="bar-empty-msg" style="display: none;">
+        No completed tasks yet
+    </div>
+</div>
+        </div>
+
+    </div>
+</section>
+
+            <!-- ================= VIEW: DIARY ================= -->
+<section id="view-diary" class="view-section">
+                <div class="diary-container">
+                <div class="diary-header-row">
+                    <input type="date" id="diary-date" class="diary-date-picker" />
+                    <div class="mood-selector" id="mood-selector">
+                        <button class="mood-btn active" data-mood="😊">😊</button>
+                        <button class="mood-btn" data-mood="😐">😐</button>
+                        <button class="mood-btn" data-mood="😢">😢</button>
+                        <button class="mood-btn" data-mood="😡">😡</button>
+                        <button class="mood-btn" data-mood="🤩">🤩</button>
+                    </div>
+                </div>
+                
+                <textarea id="diary-text" class="diary-textarea" placeholder="Write about your day..."></textarea>
+                
+                <div class="diary-footer">
+                    <span id="diary-save-status" class="diary-status">Saved ✓</span>
+                    <span id="diary-word-count" class="diary-word-count">0 words</span>
+                </div>
+            </div>
+    </section>
+
+            <!-- ================= VIEW: SETTINGS ================= -->
+<section id="view-settings" class="view-section">
+    <div class="settings-container">
+
+        <button type="button" class="settings-btn" id="dark-mode-btn">
+    <span>Dark Mode</span>
+    <span class="settings-btn__value" id="dark-mode-state">Off</span>
+</button>
+
+        <button type="button" class="settings-btn" id="clear-tasks-btn">
+            Clear All Tasks
+        </button>
+
+        <button type="button" class="settings-btn" id="logout-btn">
+            Log Out
+        </button>
+
+        <button type="button" class="settings-btn" id="notifications-btn">
+    <span>Notifications</span>
+    <span class="settings-btn__value" id="notifications-state">Off</span>
+</button>
+
+        <p class="settings-version">TaskFlow v1.0.0</p>
+
+    </div>
+</section>
+
+                    <!-- Comment Modal -->
+    <div id="comment-modal" class="modal-overlay" hidden>
+        <div class="modal-content">
+            <h3>Task Note</h3>
+            <textarea id="modal-comment-input" placeholder="Write your note here..."></textarea>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="modal-btn modal-btn--ghost">Cancel</button>
+                <button id="modal-save" class="modal-btn modal-btn--primary">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+
+
+        </div>
+        <script src="home.js" defer></script>
+        <script src="calendar.js" defer></script>
+        <script src="tracker.js" defer></script>
+        <script src="settings.js" defer></script>
+
+
+
+    
+
+    </body>
+</html>

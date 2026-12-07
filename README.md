@@ -1,4 +1,4 @@
-# 📔 Dear Diary - Full-Stack Task & Diary App
+# 📔 Daily Diary - Full-Stack Task & Diary App
 
 Dear Diary is a full-stack web application that combines a daily task manager, a mood-tracking diary, and data visualization into a sleek, mobile-first interface. 
 
